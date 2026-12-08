@@ -195,10 +195,7 @@ class AppState extends ConsumerState<_App> with WidgetsBindingObserver {
           routerConfig: _router,
           restorationScopeId: 'app',
           supportedLocales: const [Locale('en'), Locale('tr')],
-          localizationsDelegates: [
-            AppLocalizations.delegate,
-            ...GlobalMaterialLocalizations.delegates,
-          ],
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
           builder: (context, child) {
             final directionality = Directionality.of(context);
 
