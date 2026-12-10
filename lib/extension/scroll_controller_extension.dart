@@ -18,6 +18,15 @@ extension ScrollControllerExtension on ScrollController {
   bool? get barsVisibility {
     if (positions.isEmpty) return null;
     final pos = positions.last;
+
+    if (pos.maxScrollExtent <= pos.minScrollExtent) {
+      return switch (pos.userScrollDirection) {
+        ScrollDirection.idle => null,
+        ScrollDirection.forward => true,
+        ScrollDirection.reverse => false,
+      };
+    }
+
     if (pos.pixels <= pos.minScrollExtent) return true;
     if (pos.pixels >= pos.maxScrollExtent) return null;
     return switch (pos.userScrollDirection) {

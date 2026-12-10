@@ -87,6 +87,7 @@ class _CommentViewState extends ConsumerState<CommentView> {
             value,
             options.highContrast,
             options.analogClock,
+            _scrollCtrl,
           ),
           AsyncError(error: final err) => CustomScrollView(
             physics: Theming.bouncyPhysics,
@@ -171,18 +172,20 @@ class _CommentViewState extends ConsumerState<CommentView> {
 }
 
 class _Content extends StatelessWidget {
-  const _Content(this.ref, this.comment, this.highContrast, this.analogClock);
+  const _Content(this.ref, this.comment, this.highContrast, this.analogClock, this.scrollCtrl);
 
   final WidgetRef ref;
   final Comment comment;
   final bool highContrast;
   final bool analogClock;
+  final ScrollController scrollCtrl;
 
   @override
   Widget build(BuildContext context) {
     final openThread = () => context.push(Routes.thread(comment.threadId));
 
     return CustomScrollView(
+      controller: scrollCtrl,
       physics: Theming.bouncyPhysics,
       slivers: [
         SliverRefreshControl(onRefresh: () => ref.invalidate(commentProvider(comment.id))),
