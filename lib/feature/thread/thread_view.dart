@@ -1,3 +1,4 @@
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -70,6 +71,7 @@ class _ThreadViewState extends ConsumerState<ThreadView> with RestorationMixin {
     final options = ref.watch(persistenceProvider.select((s) => s.options));
     final viewerId = ref.watch(viewerIdProvider);
     final l10n = AppLocalizations.of(context)!;
+    final newestFirst = ref.read(threadProvider(widget.id).notifier).newestFirst;
 
     return AdaptiveScaffold(
       topBar: TopBar(
@@ -80,17 +82,37 @@ class _ThreadViewState extends ConsumerState<ThreadView> with RestorationMixin {
       floatingAction: HidingFloatingActionButton(
         key: const Key('Reply'),
         scrollCtrl: _scrollCtrl,
-        child: FloatingActionButton(
-          tooltip: l10n.postsRepliesAdd,
-          child: const Icon(Icons.edit_outlined),
-          onPressed: () => showSheet(
-            context,
-            CompositionView(
-              tag: CommentCompositionTag(threadId: widget.id, parentCommentId: null),
-              onSaved: (map) =>
-                  ref.read(threadProvider(widget.id).notifier).appendComment(map, null),
+        child: Column(
+          mainAxisSize: .min,
+          children: [
+            if (thread.hasValue)
+              FloatingActionButton(
+                heroTag: 'threadSortFab',
+                tooltip: newestFirst ? 'Newest First' : 'Oldest First',
+                onPressed: () async {
+                  final err = await ref.read(threadProvider(widget.id).notifier).toggleSort();
+                  if (err != null && mounted) SnackBarExtension.show(context, err.toString());
+                },
+                child: Icon(
+                  newestFirst ? Symbols.hourglass_arrow_down : Symbols.hourglass_arrow_up,
+                  size: 24,
+                ),
+              ),
+            const SizedBox(height: Theming.offset),
+            FloatingActionButton(
+              heroTag: 'threadReplyFab',
+              tooltip: l10n.postsRepliesAdd,
+              child: const Icon(Icons.edit_outlined),
+              onPressed: () => showSheet(
+                context,
+                CompositionView(
+                  tag: CommentCompositionTag(threadId: widget.id, parentCommentId: null),
+                  onSaved: (map) =>
+                      ref.read(threadProvider(widget.id).notifier).appendComment(map, null),
+                ),
+              ),
             ),
-          ),
+          ],
         ),
       ),
       bottomBar: thread.hasValue && thread.value!.totalCommentPages > 1

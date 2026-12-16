@@ -21,6 +21,10 @@ class ThreadNotifier extends AsyncNotifier<Thread> {
 
   final int arg;
 
+  bool newestFirst = true;
+
+  String get _sort => newestFirst ? 'CREATED_AT_DESC' : 'CREATED_AT';
+
   @override
   FutureOr<Thread> build() async {
     final page = state.value?.commentPage ?? _restoredPages.remove(arg) ?? 1;
@@ -29,6 +33,7 @@ class ThreadNotifier extends AsyncNotifier<Thread> {
       'id': arg,
       'withInfo': true,
       'page': page,
+      'sort': [_sort],
     });
 
     final options = ref.watch(persistenceProvider.select((s) => s.options));
@@ -49,6 +54,7 @@ class ThreadNotifier extends AsyncNotifier<Thread> {
       final data = await ref.read(repositoryProvider).request(GqlQuery.thread, {
         'id': arg,
         'page': page,
+        'sort': [_sort],
       });
       final next = await compute(parseThreadPage, (info: value.info, data: data));
 
@@ -66,7 +72,7 @@ class ThreadNotifier extends AsyncNotifier<Thread> {
     if (value == null) return;
 
     // If there's a new thread comment, it can only appear on the last page.
-    if (parentCommentId == null && value.commentPage != value.totalCommentPages) {
+    if (parentCommentId == null && (newestFirst || value.commentPage != value.totalCommentPages)) {
       return;
     }
 
@@ -109,6 +115,13 @@ class ThreadNotifier extends AsyncNotifier<Thread> {
     }
 
     return null;
+  }
+
+  Future<Object?> toggleSort() async {
+    newestFirst = !newestFirst;
+    final err = await changePage(1);
+    if (err != null) newestFirst = !newestFirst;
+    return err;
   }
 
   Future<Object?> delete() =>
