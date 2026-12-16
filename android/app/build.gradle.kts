@@ -52,12 +52,13 @@ android {
                 signingConfigs.getByName("debug")
             }
         }
-        flavorDimensions += "default"
-        productFlavors {
-            create("dev") {
-                dimension = "default"
-                applicationIdSuffix = ".dev"
-            }
+    }
+
+    flavorDimensions += "default"
+    productFlavors {
+        create("dev") {
+            dimension = "default"
+            applicationIdSuffix = ".dev"
         }
     }
 }
