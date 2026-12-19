@@ -9,6 +9,7 @@ import 'package:otraku/feature/activity/activities_model.dart';
 import 'package:otraku/feature/activity/activities_provider.dart';
 import 'package:otraku/feature/activity/activities_view.dart';
 import 'package:otraku/feature/auth/account_picker.dart';
+import 'package:otraku/feature/auth/login_instructions.dart';
 import 'package:otraku/feature/collection/collection_entries_provider.dart';
 import 'package:otraku/feature/collection/collection_filter_floating_action.dart';
 import 'package:otraku/feature/collection/collection_floating_action.dart';
@@ -239,6 +240,10 @@ class _HomeViewState extends ConsumerState<HomeView> with SingleTickerProviderSt
             ? 'Following'
             : l10n.filterActivitiesGlobal,
         onTitleTap: () {
+          if (ref.read(viewerIdProvider) == null) {
+            LoginInstructions.dialog(context);
+            return;
+          }
           final filter =
               ref.read(activitiesFilterProvider(HomeActivitiesTag.instance))
                   as HomeActivitiesFilter;

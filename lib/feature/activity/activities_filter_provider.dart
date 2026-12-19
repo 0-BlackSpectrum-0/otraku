@@ -15,7 +15,11 @@ class ActivitiesFilterNotifier extends Notifier<ActivitiesFilter> {
 
   @override
   ActivitiesFilter build() => switch (arg) {
-    HomeActivitiesTag _ => ref.watch(persistenceProvider.select((s) => s.homeActivitiesFilter)),
+    HomeActivitiesTag _ => () {
+      final filter = ref.watch(persistenceProvider.select((s) => s.homeActivitiesFilter));
+      final loggedIn = ref.watch(viewerIdProvider) != null;
+      return loggedIn ? filter : filter.copyWith(onFollowing: false);
+    }(),
     UserActivitiesTag(:final userId) => UserActivitiesFilter(userId, ActivityType.values),
     MediaActivitiesTag(:final mediaId) =>
       ref
@@ -29,7 +33,12 @@ class ActivitiesFilterNotifier extends Notifier<ActivitiesFilter> {
 
     switch (newState) {
       case HomeActivitiesFilter homeActivitiesFilter:
-        ref.read(persistenceProvider.notifier).setHomeActivitiesFilter(homeActivitiesFilter);
+        final loggedIn = ref.read(viewerIdProvider) != null;
+        ref
+            .read(persistenceProvider.notifier)
+            .setHomeActivitiesFilter(
+              loggedIn ? homeActivitiesFilter : homeActivitiesFilter.copyWith(onFollowing: false),
+            );
       case MediaActivitiesFilter mediaActivitiesFilter:
         ref.read(persistenceProvider.notifier).setMediaActivitiesFilter(mediaActivitiesFilter);
       case UserActivitiesFilter _:
