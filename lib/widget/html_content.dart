@@ -80,7 +80,7 @@ class _HtmlContentState extends State<HtmlContent> {
         return switch (element.localName) {
           'br' => const {'line-height': '15px'},
           'i' || 'em' => const {'font-style': 'italic'},
-          'b' || 'strong' => const {'font-weight': '500'},
+          'b' || 'strong' => const {'font-weight': '700'},
           'h1' => const {'font-size': '20px', 'font-weight': '400'},
           'h2' => const {'font-size': '18px', 'font-weight': '400'},
           'h3' => const {'font-size': '17px', 'font-weight': '400'},
