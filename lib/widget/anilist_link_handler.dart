@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:collection';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -57,19 +60,46 @@ class _AnilistPreview {
   final int? mangaStats;
 }
 
-final anilistPreviewProvider = FutureProvider.autoDispose.family<_AnilistPreview, (String, String)>(
-  (ref, key) async {
-    final (category, idOrName) = key;
-    final repo = ref.read(repositoryProvider);
+class _Cancelled implements Exception {
+  const _Cancelled();
+}
 
-    switch (category) {
-      case 'anime':
-      case 'manga':
-        final id = int.tryParse(idOrName);
-        if (id == null) throw ArgumentError('Invalid id: $idOrName');
+abstract final class _Gate {
+  static const _max = 2;
+  static int _active = 0;
+  static final _queue = Queue<Completer<void>>();
 
-        final data = await repo.request(
-          r'''
+  static Future<void> acquire() async {
+    if (_active < _max) {
+      _active++;
+      return;
+    }
+    final c = Completer<void>();
+    _queue.add(c);
+    await c.future;
+  }
+
+  static void release() {
+    if (_queue.isNotEmpty) {
+      _queue.removeFirst().complete();
+    } else {
+      _active--;
+    }
+  }
+}
+
+Future<_AnilistPreview> _fetchPreview(Ref ref, (String, String) key) async {
+  final (category, idOrName) = key;
+  final repo = ref.read(repositoryProvider);
+
+  switch (category) {
+    case 'anime':
+    case 'manga':
+      final id = int.tryParse(idOrName);
+      if (id == null) throw ArgumentError('Invalid id: $idOrName');
+
+      final data = await repo.request(
+        r'''
           query AniListPreview($id: Int){
             Media(id: $id) {
               title { userPreferred }
@@ -85,29 +115,29 @@ final anilistPreviewProvider = FutureProvider.autoDispose.family<_AnilistPreview
             }
           }
         ''',
-          {'id': id},
-        );
+        {'id': id},
+      );
 
-        final m = data['Media'] as Map<String, dynamic>;
-        return _AnilistPreview(
-          title: m['title']['userPreferred'] as String? ?? '',
-          imageUrl: m['coverImage']['large'] as String? ?? '',
-          type: StringExtension.tryNoScreamingSnakeCase(m['type']),
-          countryOfOrigin: StringExtension.codeToCountry(m['countryOfOrigin']),
-          format: StringExtension.tryNoScreamingSnakeCase(m['format']),
-          status: StringExtension.tryNoScreamingSnakeCase(m['status']),
-          season: StringExtension.tryNoScreamingSnakeCase(m['season']),
-          seasonYear: m['seasonYear'] as int?,
-          averageScore: m['averageScore'] as int?,
-          isAdult: m['isAdult'] as bool?,
-        );
+      final m = data['Media'] as Map<String, dynamic>;
+      return _AnilistPreview(
+        title: m['title']['userPreferred'] as String? ?? '',
+        imageUrl: m['coverImage']['large'] as String? ?? '',
+        type: StringExtension.tryNoScreamingSnakeCase(m['type']),
+        countryOfOrigin: StringExtension.codeToCountry(m['countryOfOrigin']),
+        format: StringExtension.tryNoScreamingSnakeCase(m['format']),
+        status: StringExtension.tryNoScreamingSnakeCase(m['status']),
+        season: StringExtension.tryNoScreamingSnakeCase(m['season']),
+        seasonYear: m['seasonYear'] as int?,
+        averageScore: m['averageScore'] as int?,
+        isAdult: m['isAdult'] as bool?,
+      );
 
-      case 'character':
-        final id = int.tryParse(idOrName);
-        if (id == null) throw ArgumentError('Invalid id: $idOrName');
+    case 'character':
+      final id = int.tryParse(idOrName);
+      if (id == null) throw ArgumentError('Invalid id: $idOrName');
 
-        final data = await repo.request(
-          r'''
+      final data = await repo.request(
+        r'''
           query AniListPreview($id: Int){
             Character(id: $id) {
               name { userPreferred }
@@ -122,25 +152,25 @@ final anilistPreviewProvider = FutureProvider.autoDispose.family<_AnilistPreview
             }
           }
         ''',
-          {'id': id},
-        );
+        {'id': id},
+      );
 
-        final c = data['Character'] as Map<String, dynamic>;
-        return _AnilistPreview(
-          title: c['name']['userPreferred'] as String? ?? '',
-          imageUrl: c['image']['large'] as String? ?? '',
-          fav: c['favourites'] as int?,
-          gender: c['gender'] as String? ?? '',
-          age: c['age']?.toString(),
-          date: _formatDob(c['dateOfBirth']),
-        );
+      final c = data['Character'] as Map<String, dynamic>;
+      return _AnilistPreview(
+        title: c['name']['userPreferred'] as String? ?? '',
+        imageUrl: c['image']['large'] as String? ?? '',
+        fav: c['favourites'] as int?,
+        gender: c['gender'] as String? ?? '',
+        age: c['age']?.toString(),
+        date: _formatDob(c['dateOfBirth']),
+      );
 
-      case 'staff':
-        final id = int.tryParse(idOrName);
-        if (id == null) throw ArgumentError('Invalid id: $idOrName');
+    case 'staff':
+      final id = int.tryParse(idOrName);
+      if (id == null) throw ArgumentError('Invalid id: $idOrName');
 
-        final data = await repo.request(
-          r'''
+      final data = await repo.request(
+        r'''
           query AniListPreview($id: Int){
             Staff(id: $id) {
               name { userPreferred }
@@ -157,25 +187,25 @@ final anilistPreviewProvider = FutureProvider.autoDispose.family<_AnilistPreview
             }
           }
         ''',
-          {'id': id},
-        );
+        {'id': id},
+      );
 
-        final s = data['Staff'] as Map<String, dynamic>;
-        return _AnilistPreview(
-          title: s['name']['userPreferred'] as String? ?? '',
-          imageUrl: s['image']['large'] as String? ?? '',
-          fav: s['favourites'] as int?,
-          gender: s['gender'] as String?,
-          age: s['age']?.toString(),
-          staffLanguage: s['languageV2'] as String?,
-          date: _formatDob(s['dateOfBirth']),
-        );
+      final s = data['Staff'] as Map<String, dynamic>;
+      return _AnilistPreview(
+        title: s['name']['userPreferred'] as String? ?? '',
+        imageUrl: s['image']['large'] as String? ?? '',
+        fav: s['favourites'] as int?,
+        gender: s['gender'] as String?,
+        age: s['age']?.toString(),
+        staffLanguage: s['languageV2'] as String?,
+        date: _formatDob(s['dateOfBirth']),
+      );
 
-      case 'user':
-        final id = int.tryParse(idOrName);
-        final data = await repo.request(
-          id != null
-              ? r'''
+    case 'user':
+      final id = int.tryParse(idOrName);
+      final data = await repo.request(
+        id != null
+            ? r'''
           query AniListPreview($userId: Int){
             User(id: $userId) {
               name
@@ -195,7 +225,7 @@ final anilistPreviewProvider = FutureProvider.autoDispose.family<_AnilistPreview
             }
           }
         '''
-              : r'''
+            : r'''
           query AniListPreview($name: String){
             User(name: $name) {
               name
@@ -215,29 +245,58 @@ final anilistPreviewProvider = FutureProvider.autoDispose.family<_AnilistPreview
             }
           }
         ''',
-          id != null ? {'userId': id} : {'name': idOrName},
-        );
+        id != null ? {'userId': id} : {'name': idOrName},
+      );
 
-        final u = data['User'] as Map<String, dynamic>;
-        final modRoles = <String>[];
-        if (u['moderatorRoles'] != null) {
-          for (String r in u['moderatorRoles']) {
-            modRoles.add(r.noScreamingSnakeCase);
-          }
+      final u = data['User'] as Map<String, dynamic>;
+      final modRoles = <String>[];
+      if (u['moderatorRoles'] != null) {
+        for (String r in u['moderatorRoles']) {
+          modRoles.add(r.noScreamingSnakeCase);
         }
-        return _AnilistPreview(
-          title: u['name'] as String? ?? '',
-          imageUrl: u['avatar']['large'] as String? ?? '',
-          date: DateTimeExtension.fromSecondsSinceEpoch(u['createdAt'] as int).formattedDate,
-          donatorBadge: u['donatorBadge'] as String? ?? '',
-          donatorTier: u['donatorTier'] as int?,
-          modRoles: modRoles,
-          animeStats: u['statistics']['anime']['count'] as int?,
-          mangaStats: u['statistics']['manga']['count'] as int?,
-        );
+      }
+      return _AnilistPreview(
+        title: u['name'] as String? ?? '',
+        imageUrl: u['avatar']['large'] as String? ?? '',
+        date: DateTimeExtension.fromSecondsSinceEpoch(u['createdAt'] as int).formattedDate,
+        donatorBadge: u['donatorBadge'] as String? ?? '',
+        donatorTier: u['donatorTier'] as int?,
+        modRoles: modRoles,
+        animeStats: u['statistics']['anime']['count'] as int?,
+        mangaStats: u['statistics']['manga']['count'] as int?,
+      );
 
-      default:
-        throw UnsupportedError('Unknown Anilist category: $category');
+    default:
+      throw UnsupportedError('Unknown Anilist category: $category');
+  }
+}
+
+final anilistPreviewProvider = FutureProvider.autoDispose.family<_AnilistPreview, (String, String)>(
+  (ref, key) async {
+    var disposed = false;
+    ref.onDispose(() => disposed = true);
+
+    // Debounce, skip cards that're scroll past quickly
+    await Future.delayed(const Duration(milliseconds: 360));
+    if (disposed) throw const _Cancelled();
+
+    //Limit parallel request
+    await _Gate.acquire();
+    try {
+      if (disposed) throw const _Cancelled();
+
+      final link = ref.keepAlive();
+      final timer = Timer(Duration(minutes: 12), link.close);
+      ref.onDispose(timer.cancel);
+
+      try {
+        return await _fetchPreview(ref, key);
+      } catch (_) {
+        link.close(); // don't cache failed ones
+        rethrow;
+      }
+    } finally {
+      _Gate.release();
     }
   },
 );
@@ -304,7 +363,16 @@ class AnilistLinkHandler extends ConsumerWidget {
 
     if (async.hasError || async.value == null) {
       // debugPrint('=== ANILIST CARD ERROR [$category/$idOrName] === ${async.error}');
-      return const SizedBox.shrink();
+      return CardExtension.highContrast(highContrast)(
+        margin: const .symmetric(vertical: 4),
+        child: InkWell(
+          onTap: () => ref.invalidate(anilistPreviewProvider((category, idOrName))),
+          child: const SizedBox(
+            height: _cardHeight,
+            child: Center(child: Icon(Icons.refresh)),
+          ),
+        ),
+      );
     }
 
     final preview = async.value!;
