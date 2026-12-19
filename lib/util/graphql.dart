@@ -725,7 +725,7 @@ abstract class GqlQuery {
       '${_GqlFragment.thread}';
 
   static const thread = r'''
-    query Thread($id: Int, $withInfo: Boolean = false, $page: Int = 1, $sort: [ThreadCommentSort] = [ID]) {
+    query Thread($id: Int, $withInfo: Boolean = false, $page: Int = 1) {
       Thread(id: $id) @include(if: $withInfo) {
         id
         title
@@ -745,7 +745,7 @@ abstract class GqlQuery {
       }
       Page(page: $page, perPage: 15) {
         pageInfo {currentPage lastPage}
-        threadComments(threadId: $id, sort: $sort) {
+        threadComments(threadId: $id, sort: SORT_PLACEHOLDER) {
           id
           comment
           likeCount

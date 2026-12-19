@@ -24,16 +24,16 @@ class ThreadNotifier extends AsyncNotifier<Thread> {
   bool newestFirst = true;
 
   String get _sort => newestFirst ? 'CREATED_AT_DESC' : 'CREATED_AT';
+  String get _query => GqlQuery.thread.replaceFirst('SORT_PLACEHOLDER', _sort);
 
   @override
   FutureOr<Thread> build() async {
     final page = state.value?.commentPage ?? _restoredPages.remove(arg) ?? 1;
 
-    final data = await ref.read(repositoryProvider).request(GqlQuery.thread, {
+    final data = await ref.read(repositoryProvider).request(_query, {
       'id': arg,
       'withInfo': true,
       'page': page,
-      'sort': [_sort],
     });
 
     final options = ref.watch(persistenceProvider.select((s) => s.options));
@@ -51,11 +51,7 @@ class ThreadNotifier extends AsyncNotifier<Thread> {
     state = const AsyncValue.loading();
 
     try {
-      final data = await ref.read(repositoryProvider).request(GqlQuery.thread, {
-        'id': arg,
-        'page': page,
-        'sort': [_sort],
-      });
+      final data = await ref.read(repositoryProvider).request(_query, {'id': arg, 'page': page});
       final next = await compute(parseThreadPage, (info: value.info, data: data));
 
       if (ref.mounted && request == _pageRequest) state = AsyncValue.data(next);
