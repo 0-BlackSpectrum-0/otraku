@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'gen_en.dart';
@@ -75,19 +75,13 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+      <LocalizationsDelegate<dynamic>>[delegate, ...GlobalMaterialLocalizations.delegates];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
@@ -1697,7 +1691,7 @@ abstract class AppLocalizations {
   /// No description provided for @mediaScoreAverageWeighted.
   ///
   /// In en, this message translates to:
-  /// **'Weighted Average Score\''**
+  /// **'Weighted Average Score'**
   String get mediaScoreAverageWeighted;
 
   /// No description provided for @mediaScoring3.
@@ -1903,6 +1897,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subscribed activity replies'**
   String get notificationsTypeActivityRepliesSubscribed;
+
+  /// No description provided for @notificationsTypeFollowRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow requests'**
+  String get notificationsTypeFollowRequests;
+
+  /// No description provided for @notificationsTypeFollowRequestsAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted follow requests'**
+  String get notificationsTypeFollowRequestsAccepted;
 
   /// No description provided for @notificationsTypeFollows.
   ///
@@ -2575,6 +2581,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'18+ Content'**
   String get settingsMediaAdult;
+
+  /// No description provided for @settingsMediaAdultActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'18+ Activities'**
+  String get settingsMediaAdultActivities;
+
+  /// No description provided for @settingsMediaAdultInQuickSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'18+ Content in Quick Search'**
+  String get settingsMediaAdultInQuickSearch;
+
+  /// No description provided for @settingsMediaAdultInSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'18+ Content in Search'**
+  String get settingsMediaAdultInSearch;
 
   /// No description provided for @settingsMediaAiringAnimeNotifications.
   ///

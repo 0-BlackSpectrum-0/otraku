@@ -16,19 +16,19 @@ dependencies:
     sdk: flutter
 
   # Image caching.
-  cached_network_image: ^4.0.6
+  cached_network_image: ^4.1.2
   
   # Cupertino design.
-  cupertino_ui: ^1.1.7
+  cupertino_ui: ^1.1.8
 
   # Access to platform theme and easy theme interpolation.
   dynamic_color: ^2.1.0
 
   # Used for configuring [cached_network_image].
-  flutter_cache_manager: ^3.5.0
+  flutter_cache_manager: ^3.6.0
 
   # Sending device notifications.
-  flutter_local_notifications: ^23.0.4
+  flutter_local_notifications: ^23.2.0
 
   # State management.
   flutter_riverpod: ^3.5.0
@@ -40,32 +40,35 @@ dependencies:
   flutter_svg: ^2.2.4
 
   # Parsing html into flutter widgets.
-  flutter_widget_from_html_core: ^0.17.4
+  flutter_widget_from_html_core: ^0.18.0
 
   # Saving media to gallery.
-  gal: ^3.0.1
+  gal: ^3.0.2
 
   # Routing.
-  go_router: ^18.1.3
+  go_router: ^18.2.1
 
   # Lightweight storage.
   hive: ^2.2.3
 
   # Data fetching.
-  http: ^1.6.0
+  http: ^1.7.0
+
+  # Internationalization.
+  intl: ^0.20.3
 
   # An addition to the material icons.
   ionicons_plus: ^0.2.5
 
   # Markdown to HTML parsing.
-  markdown: ^7.3.1
+  markdown: ^7.4.0
 
   # Material design.
-  material_ui: ^1.11.1
+  material_ui: ^1.14.0
   material_symbols_icons: ^4.2960.0
 
   # Access to filesystem.
-  path_provider: ^2.1.6
+  path_provider: ^2.1.7
 
   # Sharing content.
   share_plus: ^13.3.1
@@ -83,7 +86,7 @@ dependencies:
   video_player: ^2.14.1
 
   # Background tasks for notification fetching.
-  workmanager: ^0.10.10
+  workmanager: ^0.10.11
   visibility_detector: ^0.4.0+2
   webview_flutter: ^4.14.1
 

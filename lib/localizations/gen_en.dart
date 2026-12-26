@@ -932,7 +932,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mediaScoreMean => 'Mean Score';
 
   @override
-  String get mediaScoreAverageWeighted => 'Weighted Average Score\'';
+  String get mediaScoreAverageWeighted => 'Weighted Average Score';
 
   @override
   String get mediaScoring3 => '3 Smileys';
@@ -1039,6 +1039,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsTypeActivityRepliesSubscribed => 'Subscribed activity replies';
+
+  @override
+  String get notificationsTypeFollowRequests => 'Follow requests';
+
+  @override
+  String get notificationsTypeFollowRequestsAccepted => 'Accepted follow requests';
 
   @override
   String get notificationsTypeFollows => 'Follows';
@@ -1435,6 +1441,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsMediaAdult => '18+ Content';
+
+  @override
+  String get settingsMediaAdultActivities => '18+ Activities';
+
+  @override
+  String get settingsMediaAdultInQuickSearch => '18+ Content in Quick Search';
+
+  @override
+  String get settingsMediaAdultInSearch => '18+ Content in Search';
 
   @override
   String get settingsMediaAiringAnimeNotifications => 'Airing Anime Notifications';
