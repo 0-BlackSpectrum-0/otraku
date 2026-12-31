@@ -113,7 +113,7 @@ class _Tile extends StatelessWidget {
                     style: TextTheme.of(context).labelSmall,
                     overflow: .ellipsis,
                     textAlign: .end,
-                    maxLines: 1,
+                    maxLines: 2,
                   ),
               ],
             ),

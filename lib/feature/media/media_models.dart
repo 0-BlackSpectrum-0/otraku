@@ -176,7 +176,7 @@ class MediaRelatedItem implements TileModelable {
 
   @override
   String? get tileSubtitle => switch ((role, roleNote)) {
-    (final String role, final String roleNote) => '$role $roleNote',
+    (final String role, final String roleNote) => '($roleNote)\n$role',
     (final String role, null) => role,
     _ => null,
   };
