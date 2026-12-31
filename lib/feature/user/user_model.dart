@@ -1,7 +1,7 @@
 import 'package:otraku/extension/date_time_extension.dart';
 import 'package:otraku/extension/string_extension.dart';
 import 'package:otraku/util/markdown.dart';
-import 'package:otraku/feature/statistics/statistics_model.dart';
+import 'package:otraku/feature/statistics/model.dart';
 
 class User {
   User._({
@@ -15,6 +15,9 @@ class User {
     required this.siteUrl,
     required this.isFollowed,
     required this.isFollower,
+    required this.isFollowRequested,
+    required this.requiresFollowRequest,
+    required this.isLocked,
     required this.isBlocked,
     required this.donatorTier,
     required this.donatorBadge,
@@ -24,6 +27,8 @@ class User {
   });
 
   factory User(Map<String, dynamic> map) {
+    final statistics = map['statistics'];
+
     final modRoles = <String>[];
     if (map['moderatorRoles'] != null) {
       for (String r in map['moderatorRoles']) {
@@ -44,12 +49,15 @@ class User {
       siteUrl: map['siteUrl'],
       isFollowed: map['isFollowing'] ?? false,
       isFollower: map['isFollower'] ?? false,
+      isFollowRequested: map['isFollowRequested'] ?? false,
+      requiresFollowRequest: map['privacy'] == 'FOLLOWER_REQUESTS',
+      isLocked: map['isLocked'] ?? false,
       isBlocked: map['isBlocked'] ?? false,
       donatorTier: map['donatorTier'] ?? 0,
       donatorBadge: map['donatorBadge'] ?? '',
       modRoles: modRoles,
-      animeStats: Statistics(map['statistics']['anime'], true),
-      mangaStats: Statistics(map['statistics']['manga'], false),
+      animeStats: statistics != null ? Statistics(statistics['anime'], true) : .empty(),
+      mangaStats: statistics != null ? Statistics(statistics['manga'], false) : .empty(),
     );
   }
 
@@ -63,6 +71,9 @@ class User {
   final String? siteUrl;
   bool isFollowed;
   final bool isFollower;
+  bool isFollowRequested;
+  final bool requiresFollowRequest;
+  final bool isLocked;
   final bool isBlocked;
   final int donatorTier;
   final String donatorBadge;

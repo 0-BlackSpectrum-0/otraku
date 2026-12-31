@@ -63,6 +63,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionApply => 'Apply';
 
   @override
+  String get actionApprove => 'Approve';
+
+  @override
   String get actionCancel => 'Cancel';
 
   @override
@@ -79,6 +82,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionCopyLink => 'Copy Link';
+
+  @override
+  String get actionDecline => 'Decline';
 
   @override
   String get actionDownload => 'Download';
@@ -596,6 +602,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get followingYou => 'Follower';
 
   @override
+  String get followRequest => 'Request to Follow';
+
+  @override
+  String get followRequestCancelQuestion => 'Withdraw the follow request?';
+
+  @override
+  String get followRequestNote => 'Note (optional)';
+
+  @override
+  String get followRequested => 'Requested';
+
+  @override
+  String get followRequests => 'Requests';
+
+  @override
+  String get follows => 'Follows';
+
+  @override
   String get forum => 'Forum';
 
   @override
@@ -993,6 +1017,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get mutuals => 'Mutuals';
+
+  @override
   String get noEntries => 'No entries';
 
   @override
@@ -1104,7 +1131,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get personInfoAge => 'Age';
 
   @override
-  String get personInfoBirth => 'Age';
+  String get personInfoBirth => 'Birth';
 
   @override
   String get personInfoBloodType => 'Blood Type';
@@ -1114,6 +1141,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get personInfoGender => 'Gender';
+
+  @override
+  String get personInfoHeight => 'Height';
+
+  @override
+  String get personInfoHeightInitial => 'Initial Height';
 
   @override
   String get personInfoHomeTown => 'Home Town';
@@ -1616,6 +1649,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get threads => 'Threads';
+
+  @override
+  String get userLocked => 'Only approved followers can see this profile';
 
   @override
   String get users => 'Users';

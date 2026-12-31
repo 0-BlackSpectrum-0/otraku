@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:otraku/feature/forum/forum_provider.dart';
 import 'package:otraku/feature/forum/forum_top_bar.dart';
 import 'package:otraku/feature/forum/thread_item_list.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
+import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/util/paged_controller.dart';
 import 'package:otraku/widget/layout/adaptive_scaffold.dart';
 import 'package:otraku/widget/layout/top_bar.dart';

@@ -188,6 +188,12 @@ abstract class AppLocalizations {
   /// **'Apply'**
   String get actionApply;
 
+  /// No description provided for @actionApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get actionApprove;
+
   /// No description provided for @actionCancel.
   ///
   /// In en, this message translates to:
@@ -223,6 +229,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy Link'**
   String get actionCopyLink;
+
+  /// No description provided for @actionDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get actionDecline;
 
   /// No description provided for @actionDownload.
   ///
@@ -1094,6 +1106,42 @@ abstract class AppLocalizations {
   /// **'Follower'**
   String get followingYou;
 
+  /// No description provided for @followRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request to Follow'**
+  String get followRequest;
+
+  /// No description provided for @followRequestCancelQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw the follow request?'**
+  String get followRequestCancelQuestion;
+
+  /// No description provided for @followRequestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get followRequestNote;
+
+  /// No description provided for @followRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get followRequested;
+
+  /// No description provided for @followRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get followRequests;
+
+  /// No description provided for @follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows'**
+  String get follows;
+
   /// No description provided for @forum.
   ///
   /// In en, this message translates to:
@@ -1802,6 +1850,12 @@ abstract class AppLocalizations {
   /// **'Maximum {number}'**
   String numberMaximum(num number);
 
+  /// No description provided for @mutuals.
+  ///
+  /// In en, this message translates to:
+  /// **'Mutuals'**
+  String get mutuals;
+
   /// No description provided for @noEntries.
   ///
   /// In en, this message translates to:
@@ -2027,7 +2081,7 @@ abstract class AppLocalizations {
   /// No description provided for @personInfoBirth.
   ///
   /// In en, this message translates to:
-  /// **'Age'**
+  /// **'Birth'**
   String get personInfoBirth;
 
   /// No description provided for @personInfoBloodType.
@@ -2047,6 +2101,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gender'**
   String get personInfoGender;
+
+  /// No description provided for @personInfoHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get personInfoHeight;
+
+  /// No description provided for @personInfoHeightInitial.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial Height'**
+  String get personInfoHeightInitial;
 
   /// No description provided for @personInfoHomeTown.
   ///
@@ -2905,6 +2971,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Threads'**
   String get threads;
+
+  /// No description provided for @userLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Only approved followers can see this profile'**
+  String get userLocked;
 
   /// No description provided for @users.
   ///

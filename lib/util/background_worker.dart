@@ -7,14 +7,14 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
-import 'package:otraku/feature/notification/notifications_provider.dart';
-import 'package:otraku/feature/viewer/persistence_model.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
-import 'package:otraku/feature/viewer/repository_provider.dart';
+import 'package:otraku/feature/notification_page/provider.dart';
+import 'package:otraku/feature/persistence/model.dart';
+import 'package:otraku/feature/persistence/provider.dart';
+import 'package:otraku/feature/repository/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/localizations/gen_en.dart';
 import 'package:otraku/util/routes.dart';
-import 'package:otraku/feature/notification/notifications_model.dart';
+import 'package:otraku/feature/notification_page/model.dart';
 import 'package:otraku/util/graphql.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:workmanager/workmanager.dart';
@@ -214,12 +214,7 @@ void _fetch() => Workmanager().executeTask((_, inputData) async {
             Routes.user((notification as FollowNotification).userId),
           );
         case .followRequest:
-          await _showRich(
-            l10n,
-            notification,
-            'New Follow Request',
-            Routes.user((notification as FollowNotification).userId),
-          );
+          await _showRich(l10n, notification, 'New Follow Request', Routes.notifications);
         case .followRequestAccepted:
           await _showRich(
             l10n,
@@ -382,6 +377,7 @@ Future<void> _showRich(
   final isAiring = notification is MediaReleaseNotification && notification.type == .airing;
   final isTrailingLabel =
       notification is FollowNotification ||
+      notification is FollowRequestNotification ||
       notification is MediaChangeNotification ||
       notification is MediaDeletionNotification ||
       notification is SubmissionUpdateNotification ||

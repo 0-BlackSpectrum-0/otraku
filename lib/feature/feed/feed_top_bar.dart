@@ -7,9 +7,9 @@ import 'package:otraku/feature/activity/activities_filter_provider.dart';
 import 'package:otraku/feature/activity/activities_model.dart';
 import 'package:otraku/feature/activity/activity_date_filter.dart';
 import 'package:otraku/feature/feed/feed_date_filter_sheet.dart';
-import 'package:otraku/feature/auth/login_instructions.dart';
+import 'package:otraku/feature/auth/widgets/login_instructions.dart';
 import 'package:otraku/feature/settings/settings_provider.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
+import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/routes.dart';
 

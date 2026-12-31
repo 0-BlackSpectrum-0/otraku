@@ -7,7 +7,7 @@ import 'package:otraku/feature/discover/discover_model.dart';
 import 'package:otraku/feature/discover/discover_recommendations_filter_sheet.dart';
 import 'package:otraku/feature/discover/discover_users_filter_sheet.dart';
 import 'package:otraku/feature/review/reviews_filter_sheet.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
+import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/widget/input/pill_selector.dart';
 import 'package:otraku/widget/sheets.dart';

@@ -14,6 +14,7 @@ import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:otraku/extension/snack_bar_extension.dart';
 import 'package:otraku/localizations/gen.dart';
+import 'package:otraku/util/markdown.dart';
 import 'package:otraku/util/routes.dart';
 import 'package:otraku/util/theming.dart';
 import 'package:otraku/widget/anilist_link_handler.dart';
@@ -51,22 +52,36 @@ class _HtmlContentState extends State<HtmlContent> {
 
   late String _html = _prepare(widget.text);
 
+  final _revealedSpoliers = <String>{};
+
   @override
   void didUpdateWidget(HtmlContent oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.text != widget.text) _html = _prepare(widget.text);
+    if (oldWidget.text != widget.text) {
+      _html = _prepare(widget.text);
+      _revealedSpoliers.clear();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final spoilerColor = ColorScheme.of(context).surfaceContainerHighest;
+    final spoilerStyles = {'background-color': _toCssColor(spoilerColor)};
 
     return HtmlWidget(
       _html,
       factoryBuilder: _HtmlFactory.new,
       renderMode: widget.renderMode,
       textStyle: TextTheme.of(context).bodyMedium,
-      onTapUrl: (url) => _openLink(context, url),
+      rebuildTriggers: [_revealedSpoliers.length, spoilerColor],
+      onTapUrl: (url) {
+        if (url.startsWith(spoilerScheme)) {
+          setState(() => _revealedSpoliers.add(url.substring(spoilerScheme.length)));
+          return true;
+        }
+        return _openLink(context, url);
+      },
       onLoadingBuilder: (_, _, _) => const Center(child: Loader()),
       onErrorBuilder: (_, element, err) => Center(
         child: Tooltip(
@@ -77,6 +92,16 @@ class _HtmlContentState extends State<HtmlContent> {
         ),
       ),
       customStylesBuilder: (element) {
+        final spoilerId = element.attributes[spoilerAttribute];
+        if (spoilerId != null) {
+          return _revealedSpoliers.contains(spoilerId) ? spoilerStyles : _hiddenStyles;
+        }
+        final url = element.attributes['href'];
+        if (url != null && url.startsWith(spoilerScheme)) {
+          return _revealedSpoliers.contains(url.substring(spoilerScheme.length))
+              ? _hiddenStyles
+              : {...spoilerStyles, 'text-decoration': 'none'};
+        }
         return switch (element.localName) {
           'br' => const {'line-height': '15px'},
           'i' || 'em' => const {'font-style': 'italic'},
@@ -154,6 +179,11 @@ class _HtmlContentState extends State<HtmlContent> {
   }
 }
 
+const _hiddenStyles = {'display': 'none'};
+
+String _toCssColor(Color color) =>
+    '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
+
 String repairBrokenHtml(String html) {
   final mention = RegExp(
     r'(src="[^"<]*)<a href="https?://anilist\.co/user/[^"]*">(@[^<]*)</a>',
@@ -203,6 +233,8 @@ final _routeMatchers = {
       Routes.review(int.parse(id)),
   RegExp(r'^https?://(?:www\.)?anilist\.co/activity/(\d+)'): (String id) =>
       Routes.activity(int.parse(id)),
+  RegExp(r'^https?://(?:www\.)?anilist\.co/forum/thread/\d+/comment/(\d+)'): (String id) =>
+      Routes.comment(int.parse(id)),
   RegExp(r'^https?://(?:www\.)?anilist\.co/forum/thread/(\d+)'): (String id) =>
       Routes.thread(int.parse(id)),
 };

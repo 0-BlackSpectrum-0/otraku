@@ -11,8 +11,8 @@ import 'package:otraku/feature/collection/collection_provider.dart';
 import 'package:otraku/feature/discover/discover_filter_model.dart';
 import 'package:otraku/feature/home/home_provider.dart';
 import 'package:otraku/feature/media/media_provider.dart';
-import 'package:otraku/feature/tag/tag_model.dart';
-import 'package:otraku/feature/viewer/persistence_provider.dart';
+import 'package:otraku/feature/tag/model.dart';
+import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/routes.dart';
 import 'package:otraku/util/theming.dart';
@@ -74,14 +74,6 @@ class MediaOverviewSubview extends StatelessWidget {
       if (info.source != null) (l10n.mediaSource(1), info.source!.localize(l10n)),
       if (info.countryOfOrigin != null) (l10n.country, info.countryOfOrigin!.localize(l10n)),
     ];
-
-    // final titles = [
-    //   if (info.hashtag != null) (l10n.mediaHashtag, info.hashtag!),
-    //   if (info.romajiTitle != null) (l10n.mediaTitleRomaji, info.romajiTitle!),
-    //   if (info.englishTitle != null) (l10n.mediaTitleEnglish, info.englishTitle!),
-    //   if (info.nativeTitle != null) (l10n.mediaTitleNative, info.nativeTitle!),
-    //   ...info.synonyms.map((s) => (l10n.mediaTitleSynonym, s)),
-    // ];
 
     const spacing = SliverToBoxAdapter(child: SizedBox(height: Theming.offset));
     final mediaQuery = MediaQuery.of(context);

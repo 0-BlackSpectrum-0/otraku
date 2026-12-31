@@ -271,6 +271,7 @@ abstract class GqlQuery {
       bloodType
       gender
       age
+      height {initial {metric imperial} min {metric imperial} max {metric imperial}}
       favourites 
       isFavourite
       siteUrl
@@ -343,6 +344,7 @@ abstract class GqlQuery {
       gender
       age
       yearsActive
+      height {initial {metric imperial} min {metric imperial} max {metric imperial}}
       bloodType
       homeTown
       favourites 
@@ -447,7 +449,10 @@ abstract class GqlQuery {
           bannerImage
           isFollowing
           isFollower
+          isFollowRequested
           isBlocked
+          isLocked
+          privacy
           siteUrl
           donatorTier
           donatorBadge
@@ -569,10 +574,9 @@ abstract class GqlQuery {
     fragment studio on StudioConnection {pageInfo {hasNextPage total} nodes {id name}}
   ''';
 
-  static const social =
-      r'''
-    query Friends($userId: Int!, $page: Int = 1, $withFollowing: Boolean = false, $withFollowers: Boolean = false,
-        $withThreads: Boolean = false, $withComments: Boolean = false) {
+  static const follows = r'''
+    query Follows($userId: Int!, $page: Int = 1, $withFollowing: Boolean = false, $withMutuals: Boolean = false,
+        $withFollowers: Boolean = false, $withRequests: Boolean = false) {
       following: Page(page: $page) @include(if: $withFollowing) {
         pageInfo {hasNextPage total}
         following(userId: $userId, sort: USERNAME) {
@@ -596,6 +600,10 @@ abstract class GqlQuery {
           }
         }
         }
+      }
+      mutuals: Page(page: $page) @include(if: $withMutuals) {
+        pageInfo {hasNextPage total}
+        mutualFollowers(userId: $userId, sort: USERNAME) {id name avatar {large}}
       }
       followers: Page(page: $page) @include(if: $withFollowers) {
         pageInfo {hasNextPage total}
@@ -621,27 +629,12 @@ abstract class GqlQuery {
         }
         }
       }
-      threads: Page(page: $page) @include(if: $withThreads) {
+      requests: Page(page: $page, perPage: 50) @include(if: $withRequests) {
         pageInfo {hasNextPage total}
-        threads(userId: $userId, sort: ID_DESC) {...thread}
-      }
-      comments: Page(page: $page) @include(if: $withComments) {
-        pageInfo {hasNextPage total}
-        threadComments(userId: $userId, sort: ID_DESC) {
-          id
-          comment
-          likeCount
-          isLiked
-          isLocked
-          createdAt
-          siteUrl
-          user {id name avatar {large}}
-          thread {id title}
-        }
+        followRequests {id name avatar {large} followRequestNote}
       }
     }
-  '''
-      '${_GqlFragment.thread}';
+  ''';
 
   static const activity =
       r'''
@@ -714,7 +707,7 @@ abstract class GqlQuery {
     query Forum($page: Int = 1, $search: String, $categoryId: Int, $mediaId: Int,
         $subscribed: Boolean, $userId: Int, $replyUserId: Int, $sort: [ThreadSort]) {
       Page(page: $page) {
-        pageInfo {hasNextPage}
+        pageInfo {hasNextPage total}
         threads(search: $search, categoryId: $categoryId, mediaCategoryId: $mediaId,
             subscribed: $subscribed, userId: $userId, replyUserId: $replyUserId, sort: $sort) {
           ...thread
@@ -778,6 +771,25 @@ abstract class GqlQuery {
     }
   ''';
 
+  static const commentPage = r'''
+    query Comments($userId: Int, $page: Int = 1) {
+      Page(page: $page) {
+        pageInfo {hasNextPage total}
+        threadComments(userId: $userId, sort: ID_DESC) {
+          id
+          comment
+          likeCount
+          isLiked
+          isLocked
+          createdAt
+          siteUrl
+          user {id name avatar {large}}
+          thread {id title}
+        }
+      }
+    }
+  ''';
+
   static const notifications = r'''
     query Notifications($page: Int = 1, $filter: [NotificationType],
         $withCount: Boolean = false, $resetCount: Boolean = false) {
@@ -794,6 +806,8 @@ abstract class GqlQuery {
           ... on FollowRequestNotification {
             id
             type
+            pending
+            note
             user {id name avatar {large}}
             createdAt
           }
@@ -1046,7 +1060,15 @@ abstract class GqlMutation {
   ''';
 
   static const removeEntry = r'''
-    mutation RemoveEntry($entryId: Int) {DeleteMediaListEntry(id: $entryId) {deleted}}
+    mutation RemoveEntry($entryId: Int) {
+      DeleteMediaListEntry(id: $entryId) {deleted}
+    }
+  ''';
+
+  static const deleteCustomList = r'''
+    mutation DeleteCustomList($name: String, $type: MediaType) {
+      DeleteCustomList(customList: $name, type: $type) {deleted}
+    }
   ''';
 
   static const updateSettings =
@@ -1099,8 +1121,29 @@ abstract class GqlMutation {
     }
   ''';
 
-  static const toggleFollow =
-      r'''mutation ToggleFollow($userId: Int) {ToggleFollow(userId: $userId) {isFollowing}}''';
+  static const toggleFollow = r'''
+    mutation ToggleFollow($userId: Int, $note: String) {
+      ToggleFollow(userId: $userId, note: $note) {isFollowing isFollowRequested isLocked}
+    }
+  ''';
+
+  static const cancelFollowRequest = r'''
+    mutation CancelFollowRequest($userId: Int) {
+      CancelFollowRequest(userId: $userId) {isFollowing isFollowRequested isLocked}
+    }
+  ''';
+
+  static const approveFollowRequest = r'''
+    mutation ApproveFollowRequest($userId: Int) {
+      ApproveFollowRequest(userId: $userId) {id}
+    }
+  ''';
+
+  static const declineFollowRequest = r'''
+    mutation DeclineFollowRequest($userId: Int) {
+      DeclineFollowRequest(userId: $userId) {id}
+    }
+  ''';
 
   static const rateReview = r'''
     mutation RateReview($id: Int, $rating: ReviewRating) {

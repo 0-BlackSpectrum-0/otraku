@@ -4,12 +4,12 @@ import 'package:otraku/extension/date_time_extension.dart';
 import 'package:otraku/extension/iterable_extension.dart';
 import 'package:otraku/extension/string_extension.dart';
 import 'package:otraku/feature/collection/collection_models.dart';
-import 'package:otraku/feature/viewer/persistence_model.dart';
+import 'package:otraku/feature/persistence/model.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/markdown.dart';
 import 'package:otraku/util/paged.dart';
 import 'package:otraku/feature/edit/edit_model.dart';
-import 'package:otraku/feature/tag/tag_model.dart';
+import 'package:otraku/feature/tag/model.dart';
 import 'package:otraku/util/tile_modelable.dart';
 
 class Media {
@@ -872,7 +872,7 @@ enum EntrySort {
   };
 
   /// Deserialize from API row order.
-  static EntrySort fromRowOrder(String key) => switch (key) {
+  static EntrySort fromRowOrder(String? key) => switch (key) {
     'score' => scoreDesc,
     'updatedAt' => updatedDesc,
     'id' => addedDesc,
