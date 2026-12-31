@@ -84,7 +84,7 @@ abstract class AppLocalizations {
       <LocalizationsDelegate<dynamic>>[delegate, ...GlobalMaterialLocalizations.delegates];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('tr')];
 
   /// No description provided for @accountAdd.
   ///
@@ -379,6 +379,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Comments'**
   String get comments;
+
+  /// No description provided for @commentsSortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get commentsSortNewest;
+
+  /// No description provided for @commentsSortOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest'**
+  String get commentsSortOldest;
 
   /// No description provided for @compositionsAdd.
   ///
@@ -3000,7 +3012,7 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'tr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:otraku/extension/date_time_extension.dart';
-import 'package:otraku/feature/activity/activities_filter_model.dart';
-import 'package:otraku/feature/activity/activities_filter_provider.dart';
-import 'package:otraku/feature/activity/activities_model.dart';
 import 'package:otraku/feature/activity/activity_date_filter.dart';
+import 'package:otraku/feature/activity_page/filter/model.dart';
+import 'package:otraku/feature/activity_page/filter/provider.dart';
+import 'package:otraku/feature/activity_page/model.dart';
 import 'package:otraku/util/theming.dart';
 import 'package:otraku/widget/sheets.dart';
 

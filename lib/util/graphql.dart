@@ -117,11 +117,14 @@ abstract class GqlQuery {
         edges {
           role
           node {id name {userPreferred} image {large}}
-          voiceActors(sort: RELEVANCE) {
-            id
-            name {userPreferred}
-            image {large}
-            languageV2
+          voiceActorRoles(sort: RELEVANCE) {
+            roleNotes
+            voiceActor {
+              id
+              name {userPreferred}
+              image {large}
+              languageV2
+            }
           }
         }
       }
@@ -738,6 +741,7 @@ abstract class GqlQuery {
       }
       Page(page: $page, perPage: 15) {
         pageInfo {currentPage lastPage}
+        threadComments(threadId: $id, sort: $sort) {
         threadComments(threadId: $id, sort: $sort) {
           id
           comment

@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:otraku/feature/forum/forum_filter_provider.dart';
+import 'package:otraku/feature/thread_page/filter/provider.dart';
 import 'package:otraku/localizations/gen.dart';
 import 'package:otraku/util/debounce.dart';
 import 'package:otraku/widget/input/search_field.dart';

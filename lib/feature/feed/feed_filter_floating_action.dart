@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ionicons_plus/ionicons_plus.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:otraku/feature/activity/activities_model.dart';
-import 'package:otraku/feature/activity/activity_filter_sheet.dart';
+import 'package:otraku/feature/activity_page/filter/view.dart';
+import 'package:otraku/feature/activity_page/model.dart';
 import 'package:otraku/localizations/gen.dart';
 
 class FeedFilterFloatingAction extends StatelessWidget {

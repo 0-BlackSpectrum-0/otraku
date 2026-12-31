@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:otraku/extension/snack_bar_extension.dart';
-import 'package:otraku/feature/discover/discover_model.dart';
+import 'package:otraku/feature/discover_page/model.dart';
 import 'package:otraku/feature/media/media_provider.dart';
 import 'package:otraku/feature/persistence/provider.dart';
 import 'package:otraku/feature/repository/provider.dart';
