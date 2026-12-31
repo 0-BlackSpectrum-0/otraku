@@ -84,7 +84,7 @@ abstract class AppLocalizations {
       <LocalizationsDelegate<dynamic>>[delegate, ...GlobalMaterialLocalizations.delegates];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('tr')];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
   /// No description provided for @accountAdd.
   ///
@@ -3012,7 +3012,7 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'tr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

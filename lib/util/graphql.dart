@@ -606,7 +606,27 @@ abstract class GqlQuery {
       }
       mutuals: Page(page: $page) @include(if: $withMutuals) {
         pageInfo {hasNextPage total}
-        mutualFollowers(userId: $userId, sort: USERNAME) {id name avatar {large}}
+        mutualFollowers(userId: $userId, sort: USERNAME) {
+        id 
+        name 
+        avatar {large}
+        bannerImage
+        isFollowing
+        isFollower
+        donatorTier
+        donatorBadge
+        moderatorRoles
+        statistics {
+          anime {
+            count
+            minutesWatched
+            }
+          manga {
+            count
+            chaptersRead
+            }
+          }
+        }
       }
       followers: Page(page: $page) @include(if: $withFollowers) {
         pageInfo {hasNextPage total}
