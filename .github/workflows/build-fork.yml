@@ -60,7 +60,7 @@ jobs:
           # Fix package declaration in MainActivity.kt
           sed -i 's/package com.otraku.app/package com.otraku_fork.app/' android/app/src/main/kotlin/com/example/otraku/MainActivity.kt
           # Remove the test notification button
-          sed -i '/^        trailing: \[$/,/^        \],$/d' lib/feature/notification/notifications_view.dart
+          sed -i '/^        trailing: \[$/,/^        \],$/d' lib/feature/notification_page/view.dart
 
       - name: Verify All Replacements
         run: |
