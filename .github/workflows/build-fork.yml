@@ -90,7 +90,7 @@ jobs:
             && echo "✅ MainActivity package replaced" \
             || { echo "❌ MainActivity package replacement failed!"; FAILED=1; }
           
-          ! grep -q 'Send test notification' lib/feature/notification/notifications_view.dart \
+          ! grep -q 'Send test notification' lib/feature/notification_page/view.dart \
             && echo "✅ Test notification button removed" \
             || { echo "❌ Test button removal failed!"; FAILED=1; }
 
