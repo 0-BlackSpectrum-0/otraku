@@ -762,7 +762,6 @@ abstract class GqlQuery {
       Page(page: $page, perPage: 15) {
         pageInfo {currentPage lastPage}
         threadComments(threadId: $id, sort: $sort) {
-        threadComments(threadId: $id, sort: $sort) {
           id
           comment
           likeCount
